@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أثر الذكية - توصيات التسويق بالعمولة</title>
+    <!-- Tailwind CSS للتصميم الاحترافي المتوافق مع الجوال -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- الهيدر (Header) -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+            <div>
+                <h1 class="text-2xl font-black text-indigo-600 tracking-tight">منصة أثر الذكية</h1>
+                <p class="text-xs text-slate-500 mt-0.5">أفضل التوصيات والعروض الموثوقة</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="#noon" class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1.5 rounded-full hover:bg-yellow-200 transition">عروض نون</a>
+                <a href="#shein" class="bg-pink-100 text-pink-800 text-xs font-bold px-3 py-1.5 rounded-full hover:bg-pink-200 transition">عروض شي إن</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full space-y-12">
+
+        <!-- قسم نون (Noon) -->
+        <section id="noon">
+            <div class="flex items-center justify-between mb-6 border-b pb-3 border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-yellow-500"></i> منتجات نون المميزة
+                </h2>
+                <span class="text-xs font-bold bg-yellow-500 text-slate-900 px-3 py-1 rounded-full">Noon</span>
+            </div>
+            
+            <!-- مؤشر التحميل -->
+            <div id="noon-loader" class="text-center py-10 text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                <p class="text-sm">جاري تحميل المنتجات...</p>
+            </div>
+
+            <!-- شبكة كروت نون -->
+            <div id="noon-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- قسم شي إن (Shein) -->
+        <section id="shein">
+            <div class="flex items-center justify-between mb-6 border-b pb-3 border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-shirt text-pink-500"></i> أحدث صيحات الموضة من شي إن
+                </h2>
+                <span class="text-xs font-bold bg-pink-500 text-white px-3 py-1 rounded-full">SHEIN</span>
+            </div>
+
+            <!-- مؤشر التحميل -->
+            <div id="shein-loader" class="text-center py-10 text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                <p class="text-sm">جاري تحميل المنتجات...</p>
+            </div>
+
+            <!-- شبكة كروت شي إن -->
+            <div id="shein-products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs mt-12">
+        <p>© 2026 منصة أثر الذكية. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- مكتبة PapaParse لقراءة جوجل شيت -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <script>
+        // رابط جوجل شيت الخاص بك
+        const sheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSooRlJ2M1CreeFoxzTzdgErRjTt4a7oHidKKdS39G5gQhcC_FnAnst4I0tjHgOwDGad_Pi6waEBMs/pub?output=csv";
+
+        if (sheetUrl) {
+            Papa.parse(sheetUrl, {
+                download: true,
+                header: true,
+                complete: function(results) {
+                    const data = results.data;
+                    const noonContainer = document.getElementById('noon-products-container');
+                    const sheinContainer = document.getElementById('shein-products-container');
+
+                    // إخفاء مؤشرات التحميل
+                    document.getElementById('noon-loader').style.display = 'none';
+                    document.getElementById('shein-loader').style.display = 'none';
+
+                    let noonHasItems = false;
+                    let sheinHasItems = false;
+
+                    data.forEach(item => {
+                        if (!item.Title || !item.Store) return;
+
+                        const storeName = item.Store.trim().toLowerCase();
+                        const isNoon = storeName === 'noon' || storeName === 'نون';
+
+                        const btnClass = isNoon 
+                            ? 'bg-yellow-400 text-slate-900 hover:bg-yellow-500' 
+                            : 'bg-pink-600 text-white hover:bg-pink-700';
+                        
+                        const tagBg = isNoon ? 'bg-yellow-50 text-yellow-800' : 'bg-pink-50 text-pink-800';
+                        const priceColor = isNoon ? 'text-slate-900' : 'text-pink-600';
+                        const imgSrc = item.Image ? item.Image : 'https://via.placeholder.com/300x200?text=No+Image';
+
+                        const cardHTML = `
+                            <div class="bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-100 overflow-hidden transition flex flex-col justify-between">
+                                <img src="${imgSrc}" alt="${item.Title}" class="w-full h-48 object-cover">
+                                <div class="p-5 flex flex-col flex-grow">
+                                    <span class="text-xs font-bold ${tagBg} px-2.5 py-1 rounded-full w-fit mb-2">${item.Category || 'عام'}</span>
+                                    <h3 class="font-bold text-base text-slate-800 mb-2 line-clamp-2">${item.Title}</h3>
+                                    <p class="text-slate-500 text-xs mb-4 line-clamp-3">${item.Description || ''}</p>
+                                    
+                                    <div class="flex items-center justify-between mt-auto pt-3 border-t border-slate-100">
+                                        <span class="font-black text-lg ${priceColor}">${item.Price ? item.Price + ' ر.س' : ''}</span>
+                                        <a href="${item.Link || '#'}" target="_blank" class="${btnClass} font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm flex items-center gap-1.5">
+                                            <span>اطلب الآن</span>
+                                            <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        if (isNoon) {
+                            noonContainer.innerHTML += cardHTML;
+                            noonHasItems = true;
+                        } else {
+                            sheinContainer.innerHTML += cardHTML;
+                            sheinHasItems = true;
+                        }
+                    });
+
+                    if (!noonHasItems) {
+                        noonContainer.innerHTML = '<p class="text-slate-400 text-sm col-span-full text-center py-6">لا توجد منتجات لعرضها في نون حالياً.</p>';
+                    }
+                    if (!sheinHasItems) {
+                        sheinContainer.innerHTML = '<p class="text-slate-400 text-sm col-span-full text-center py-6">لا توجد منتجات لعرضها في شي إن حالياً.</p>';
+                    }
+                },
+                error: function(err) {
+                    console.error("خطأ في جلب البيانات:", err);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
